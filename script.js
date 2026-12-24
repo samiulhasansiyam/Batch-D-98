@@ -8,15 +8,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // Add click handlers for buttons
   const groupButtons = document.querySelectorAll('.btn-group');
   groupButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      alert('Group link copied to clipboard!');
+    button.addEventListener('click', (e) => {
+      const href = button.getAttribute('href');
+      if (!href || href === '#' || href === 'Add group link') {
+        e.preventDefault();
+        alert('Group link not added yet.');
+      }
     });
   });
 
   const googleButtons = document.querySelectorAll('.btn-google');
   googleButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      alert('Opening Google Classroom...');
+    button.addEventListener('click', (e) => {
+      const href = button.getAttribute('href');
+      if (!href || href === '#' || href === 'Add Classroom Link') {
+        e.preventDefault();
+        alert('Google Classroom link not added yet.');
+      }
     });
   });
 

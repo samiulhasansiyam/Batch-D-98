@@ -31,8 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const driveLinks = document.querySelectorAll('.btn-drive');
   driveLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
-      alert('Opening Google Drive...');
+      const href = link.getAttribute('href');
+      if (!href || href === '#' || href === 'Add Drive Link') {
+        e.preventDefault();
+        alert('Google Drive link not added yet.');
+      }
     });
   });
 });
